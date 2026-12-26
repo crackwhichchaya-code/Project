@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จำลองสถานะห้องน้ำสาธารณะ (16 ห้อง)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div>
+        <h1>ระบบจำลองสถานะห้องน้ำสาธารณะ</h1>
+        <p class="subtitle">ภาพรวมห้องน้ำ 16 ห้อง แบบเรียลไทม์</p>
+      </div>
+
+      <nav class="view-tabs" aria-label="มุมมองการทำงาน">
+        <button type="button" class="tab-btn is-active" data-view="grid">
+          ผังห้องน้ำ
+        </button>
+        <button type="button" class="tab-btn" data-view="summary">
+          สรุปและควบคุม
+        </button>
+      </nav>
+    </header>
+
+    <section class="summary-bar" aria-label="สรุปสถานะห้องน้ำ">
+      <div class="summary-item summary-item--available">
+        <span class="summary-label">ว่างทั้งหมด</span>
+        <strong class="summary-value" id="available-count">16</strong>
+      </div>
+      <div class="summary-item summary-item--occupied">
+        <span class="summary-label">มีคนใช้งาน</span>
+        <strong class="summary-value" id="occupied-count">0</strong>
+      </div>
+      <div class="filter-group" role="group" aria-label="ตัวกรองสถานะ">
+        <button type="button" class="filter-btn is-active" data-filter="all">ทั้งหมด</button>
+        <button type="button" class="filter-btn" data-filter="available">เฉพาะห้องว่าง</button>
+        <button type="button" class="filter-btn" data-filter="occupied">เฉพาะห้องไม่ว่าง</button>
+      </div>
+    </section>
+
+    <main id="grid-view" class="view-panel is-active">
+      <section class="restroom-grid" id="restroom-grid" aria-label="รายการห้องน้ำ 16 ห้อง">
+        <!-- ห้อง 1 - 16 -->
+        <article class="room-card" data-room="1" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 1</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="2" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 2</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="3" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 3</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="4" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 4</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="5" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 5</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="6" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 6</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="7" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 7</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="8" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 8</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="9" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 9</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="10" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 10</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="11" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 11</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="12" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 12</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="13" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 13</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="14" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 14</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="15" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 15</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+
+        <article class="room-card" data-room="16" data-status="available">
+          <div class="room-header">
+            <span class="room-number">ห้อง 16</span>
+            <span class="room-status" data-status-text>สถานะ: ว่าง</span>
+          </div>
+          <div class="room-body">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="room-note">พร้อมใช้งาน</span>
+          </div>
+          <button type="button" class="action-btn" data-action="enter">เข้าห้องน้ำ</button>
+        </article>
+      </section>
+    </main>
+
+    <section id="summary-view" class="view-panel" aria-label="แผงควบคุมและบันทึก">
+      <div class="control-card">
+        <h2>ควบคุมสถานะแบบระบุหมายเลขห้อง</h2>
+        <form class="control-form" id="manual-control-form">
+          <label for="room-select">เลือกห้อง</label>
+          <select id="room-select" name="room">
+            <option value="1">ห้อง 1</option>
+            <option value="2">ห้อง 2</option>
+            <option value="3">ห้อง 3</option>
+            <option value="4">ห้อง 4</option>
+            <option value="5">ห้อง 5</option>
+            <option value="6">ห้อง 6</option>
+            <option value="7">ห้อง 7</option>
+            <option value="8">ห้อง 8</option>
+            <option value="9">ห้อง 9</option>
+            <option value="10">ห้อง 10</option>
+            <option value="11">ห้อง 11</option>
+            <option value="12">ห้อง 12</option>
+            <option value="13">ห้อง 13</option>
+            <option value="14">ห้อง 14</option>
+            <option value="15">ห้อง 15</option>
+            <option value="16">ห้อง 16</option>
+          </select>
+
+          <label for="status-select">สถานะที่ต้องการ</label>
+          <select id="status-select" name="status">
+            <option value="available">ว่าง</option>
+            <option value="occupied">มีคนใช้งาน</option>
+          </select>
+
+          <button type="submit" class="primary-btn">อัปเดตสถานะ</button>
+          <button type="button" class="secondary-btn" id="reset-all-btn">รีเซ็ตทุกห้องเป็นว่าง</button>
+        </form>
+      </div>
+
+      <div class="control-card">
+        <h2>ประวัติการเข้า-ออกล่าสุด</h2>
+        <ul class="activity-log" id="activity-log">
+          <li class="activity-empty">ยังไม่มีรายการเข้า-ออกห้องน้ำ</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="tung.js"></script>
+</body>
+</html>
